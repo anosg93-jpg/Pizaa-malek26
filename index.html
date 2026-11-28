@@ -4,92 +4,170 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مطعم بيتزا مالك - الدفع والتواصل</title>
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --primary: #ff3e3d;
+            --primary-grad: linear-gradient(135deg, #ff5252 0%, #dd2c00 100%);
+            --bg-grad: linear-gradient(180deg, #18191c 0%, #0d0e10 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #a0a5b5;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Tajawal', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: #f4f5f7;
-            color: #333;
+            background: #0f1012;
+            color: var(--text-main);
             display: flex;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center;
             min-height: 100vh;
-            padding-bottom: 30px;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Subtle background glowing elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -100px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 62, 61, 0.25) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -100px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 152, 0, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            pointer-events: none;
         }
 
         .container {
             width: 100%;
-            max-width: 430px;
-            background: #ffffff;
+            max-width: 440px;
             min-height: 100vh;
-            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+            background: var(--bg-grad);
             position: relative;
-            overflow: hidden;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
         }
 
-        /* Header Layout */
+        /* Header Section */
         .header-card {
-            background: #121212;
-            color: #fff;
-            padding: 34px 20px 28px;
+            padding: 42px 24px 28px;
             text-align: center;
-            border-bottom-left-radius: 35px;
-            border-bottom-right-radius: 35px;
             position: relative;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
 
-        .avatar-box {
-            width: 88px;
-            height: 88px;
-            margin: 0 auto 14px;
-            border-radius: 50%;
-            background: #1f1f1f;
-            border: 3px solid #e52d27;
+        .avatar-wrapper {
+            position: relative;
+            width: 124px;
+            height: 124px;
+            margin: 0 auto 18px;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .avatar-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: var(--primary-grad);
+            animation: pulse 2.5s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .avatar-box {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
             overflow: hidden;
-            box-shadow: 0 4px 14px rgba(229, 45, 39, 0.35);
+            z-index: 2;
+            border: 3px solid #1a1c23;
+            background: #ffffff;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 50%;
         }
 
         .brand-name {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 800;
             margin-bottom: 8px;
-            color: #ffffff;
-            letter-spacing: 0.4px;
+            color: var(--text-main);
+            letter-spacing: -0.2px;
         }
 
         .brand-subtitle {
-            display: inline-block;
-            background: rgba(229, 45, 39, 0.16);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
             color: #ff8a80;
-            padding: 5px 16px;
-            border-radius: 20px;
+            padding: 6px 18px;
+            border-radius: 30px;
             font-size: 13px;
-            font-weight: 600;
-            border: 1px solid rgba(229, 45, 39, 0.35);
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* Grid Icons Section */
+        /* Services Grid Section */
         .links-section {
-            padding: 26px 20px;
+            padding: 10px 22px 40px;
+            flex-grow: 1;
         }
 
         .section-title {
-            font-size: 14px;
-            color: #777;
-            margin-bottom: 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
             text-align: center;
-            font-weight: 600;
+            font-weight: 500;
+            letter-spacing: 0.3px;
         }
 
         .grid-container {
@@ -99,51 +177,109 @@
         }
 
         .grid-item {
-            background: #f8f9fa;
-            border: 1px solid #edf0f3;
-            border-radius: 20px;
-            padding: 18px 10px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 22px 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            color: #333;
-            transition: all 0.2s ease;
+            color: var(--text-main);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: 0.5s;
         }
 
         .grid-item:active {
             transform: scale(0.95);
-            background: #f0f2f5;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        @media (hover: hover) {
+            .grid-item:hover {
+                transform: translateY(-4px);
+                border-color: rgba(255, 255, 255, 0.2);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            }
+            .grid-item:hover::before {
+                left: 100%;
+            }
         }
 
         .icon-wrapper {
-            width: 54px;
-            height: 54px;
-            border-radius: 16px;
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
-            margin-bottom: 10px;
+            font-size: 26px;
+            margin-bottom: 12px;
             color: white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .grid-item:active .icon-wrapper {
+            transform: scale(0.9);
         }
 
         .grid-item span {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 700;
             text-align: center;
+            letter-spacing: -0.1px;
         }
 
-        /* Brand Icon Colors */
-        .bg-whatsapp { background: #25D366; }
-        .bg-facebook { background: #1877F2; }
-        .bg-instapay { background: linear-gradient(135deg, #6b21a8, #4c1d95); }
-        .bg-etisalat { background: linear-gradient(135deg, #79b828, #558b2f); }
-        .bg-maps { background: #ea4335; }
-        .bg-google { background: #4285F4; }
+        /* Modern Gradient Branding Icons */
+        .bg-whatsapp { 
+            background: linear-gradient(135deg, #25D366, #128C7E); 
+            box-shadow: 0 8px 18px rgba(37, 211, 102, 0.25);
+        }
+        .bg-facebook { 
+            background: linear-gradient(135deg, #1877F2, #0056b3); 
+            box-shadow: 0 8px 18px rgba(24, 119, 242, 0.25);
+        }
+        .bg-instapay { 
+            background: linear-gradient(135deg, #8a2be2, #4a00e0); 
+            box-shadow: 0 8px 18px rgba(138, 43, 226, 0.25);
+        }
+        .bg-etisalat { 
+            background: linear-gradient(135deg, #8bc34a, #4caf50); 
+            box-shadow: 0 8px 18px rgba(139, 195, 74, 0.25);
+        }
+        .bg-maps { 
+            background: linear-gradient(135deg, #ff5252, #d32f2f); 
+            box-shadow: 0 8px 18px rgba(255, 82, 82, 0.25);
+        }
+        .bg-google { 
+            background: linear-gradient(135deg, #4285F4, #1a73e8); 
+            box-shadow: 0 8px 18px rgba(66, 133, 244, 0.25);
+        }
+
+        /* Footer Accent */
+        .footer-text {
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: auto;
+            padding-bottom: 20px;
+        }
     </style>
 </head>
 <body>
@@ -151,11 +287,16 @@
 <div class="container">
     <!-- Header Card -->
     <div class="header-card">
-        <div class="avatar-box">
-            <i class="fa-solid fa-pizza-slice" style="font-size: 32px; color: #ff6f61;"></i>
+        <div class="avatar-wrapper">
+            <div class="avatar-box">
+                <img src="Qr1.jpg" alt="شعار مطعم بيتزا مالك">
+            </div>
         </div>
         <h1 class="brand-name">مطعم بيتزا مالك</h1>
-        <div class="brand-subtitle">الدفع السريع والتواصل المباشر</div>
+        <div class="brand-subtitle">
+            <i class="fa-solid fa-fire" style="color: #ff5252;"></i>
+            <span>الدفع السريع والتواصل المباشر</span>
+        </div>
     </div>
 
     <!-- Grid Services -->
@@ -179,7 +320,7 @@
                 <span>فيسبوك</span>
             </a>
 
-            <!-- InstaPay Direct App Launch -->
+            <!-- InstaPay -->
             <div onclick="launchInstaPay()" class="grid-item">
                 <div class="icon-wrapper bg-instapay">
                     <i class="fa-solid fa-bolt"></i>
@@ -187,7 +328,7 @@
                 <span>إنستا باي</span>
             </div>
 
-            <!-- e& cash Direct App Launch -->
+            <!-- e& cash -->
             <div onclick="launchEtisalatCash()" class="grid-item">
                 <div class="icon-wrapper bg-etisalat">
                     <i class="fa-solid fa-wallet"></i>
@@ -211,6 +352,10 @@
                 <span>التقييمات</span>
             </a>
         </div>
+    </div>
+
+    <div class="footer-text">
+        © مطعم بيتزا مالك - جميع الحقوق محفوظة
     </div>
 </div>
 
